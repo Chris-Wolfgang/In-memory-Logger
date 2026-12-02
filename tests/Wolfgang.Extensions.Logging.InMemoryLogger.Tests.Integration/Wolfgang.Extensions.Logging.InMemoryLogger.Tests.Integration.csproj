@@ -29,13 +29,13 @@
 
   <!-- xunit.runner.visualstudio 3.x drops every framework below net8.0, so the .NET Framework and
        net6.0/net7.0 slots stay on 2.8.2, capped so a grouped Dependabot bump cannot silently zero
-       test discovery there; net8.0+ takes the current 3.x runner (it runs xunit v2 tests) uncapped. -->
+       test discovery there; net8.0+ takes the current 4.x runner (it runs xunit v2 tests) uncapped. -->
   <ItemGroup Condition="'$(TargetFramework)' != 'net5.0' and !$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" allowedVersions="(,3.0.0)" />
   </ItemGroup>
 
   <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
-    <PackageReference Include="xunit.runner.visualstudio" Version="3.0.1" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
   </ItemGroup>
 
   <ItemGroup>
