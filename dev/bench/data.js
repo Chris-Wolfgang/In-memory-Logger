@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795269163621,
+  "lastUpdate": 1796665262944,
   "repoUrl": "https://github.com/Chris-Wolfgang/In-memory-Logger",
   "entries": {
     "BenchmarkDotNet": [
@@ -1174,6 +1174,60 @@ window.BENCHMARK_DATA = {
             "value": 3012.680506388346,
             "unit": "ns",
             "range": "± 17.07849752621787"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1cac71166c7d91fe0259e6a624151ad8847950c9",
+          "message": "Release v0.2.0 — net11.0 asset, AOT/trim compatible, scope dispose fix (#465)\n\n* release: v0.2.0\n\nBump Wolfgang.Extensions.Logging.InMemoryLogger 0.1.3 -> 0.2.0 and\nassemble CHANGELOG [0.2.0] from 21 fragments. 0.x policy: every 0.x\nrelease is a minor bump; this cycle also adds the net11.0 asset and\nAOT/trim compatibility. AssemblyVersion (1.0.0.0, fixed) and\nPackageValidationBaselineVersion (0.1.3) unchanged; PublicAPI.Unshipped\nwas already empty.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* ci: re-run checks with the no-changelog label\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T12:38:50-05:00",
+          "tree_id": "4caf97f2aa0f4ad8774d54d83f0c1edeb2d7f5e9",
+          "url": "https://github.com/Chris-Wolfgang/In-memory-Logger/commit/1cac71166c7d91fe0259e6a624151ad8847950c9"
+        },
+        "date": 1796665261420,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.Logging.InMemoryLogger.Benchmarks.InMemoryLoggerAppendBenchmarks.LogInformation",
+            "value": 53.82111333333334,
+            "unit": "ns",
+            "range": "± 1.8838538598334345"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.InMemoryLogger.Benchmarks.InMemoryLoggerBenchmarks.LogBelowMinimum",
+            "value": 0.47924014553427696,
+            "unit": "ns",
+            "range": "± 0.0029952388236497026"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.InMemoryLogger.Benchmarks.InMemoryLoggerBenchmarks.IsEnabled",
+            "value": 0.002052983889977137,
+            "unit": "ns",
+            "range": "± 0.003555872404560796"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.InMemoryLogger.Benchmarks.InMemoryLoggerBenchmarks.BeginScopeRoundtrip",
+            "value": 29.55995003382365,
+            "unit": "ns",
+            "range": "± 0.3530246182689605"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.InMemoryLogger.Benchmarks.InMemoryLoggerBenchmarks.LogEntriesSnapshot",
+            "value": 1811.1613496144612,
+            "unit": "ns",
+            "range": "± 10.684942218608061"
           }
         ]
       }
