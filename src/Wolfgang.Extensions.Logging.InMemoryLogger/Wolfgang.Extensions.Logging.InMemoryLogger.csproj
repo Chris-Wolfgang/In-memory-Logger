@@ -6,7 +6,7 @@
 		     warns on net8.0). It does not travel to consumers; the package dependencies
 		     themselves are chosen per TFM below so consumers get no such warning. -->
 		<SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
-		<Version>0.1.3</Version>
+		<Version>0.2.0</Version>
 		<!-- Pin AssemblyVersion to a fixed binding-stability baseline so consumers
 		     do not need to recompile / add binding redirects on every minor/patch
 		     bump. Bump only on a deliberate breaking API change. FileVersion +
