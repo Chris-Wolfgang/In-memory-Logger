@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<coverage version="1.0" date="2026-12-07_23-38-36" tag="">
+  <assembly name="Wolfgang.Extensions.Logging.InMemoryLogger">
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger" coveredlines="86" coverablelines="86" totallines="386" coveredbranches="30" totalbranches="30" coveredcodeelements="20" fullcoveredcodeelements="20" totalcodeelements="20" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger`1" coveredlines="20" coverablelines="20" totallines="107" coveredbranches="1" totalbranches="2" coveredcodeelements="8" fullcoveredcodeelements="8" totalcodeelements="8" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLoggerBuilderExtensions" coveredlines="2" coverablelines="2" totallines="41" coveredbranches="4" totalbranches="4" coveredcodeelements="1" fullcoveredcodeelements="1" totalcodeelements="1" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLoggerProvider" coveredlines="14" coverablelines="14" totallines="111" coveredbranches="2" totalbranches="2" coveredcodeelements="5" fullcoveredcodeelements="5" totalcodeelements="5" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.DocExamples">
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.DocExamples.DocExample" coveredlines="23" coverablelines="23" totallines="335" coveredbranches="2" totalbranches="4" coveredcodeelements="8" fullcoveredcodeelements="8" totalcodeelements="8" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.DocExamples.DocExampleCompiler" coveredlines="57" coverablelines="57" totallines="335" coveredbranches="19" totalbranches="24" coveredcodeelements="3" fullcoveredcodeelements="3" totalcodeelements="3" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.DocExamples.DocExampleInfrastructureTests" coveredlines="18" coverablelines="18" totallines="47" coveredbranches="0" totalbranches="0" coveredcodeelements="2" fullcoveredcodeelements="2" totalcodeelements="2" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.DocExamples.DocExampleRotTests" coveredlines="18" coverablelines="18" totallines="335" coveredbranches="0" totalbranches="0" coveredcodeelements="3" fullcoveredcodeelements="3" totalcodeelements="3" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.DocExamples.DocExampleSource" coveredlines="55" coverablelines="55" totallines="335" coveredbranches="29" totalbranches="32" coveredcodeelements="3" fullcoveredcodeelements="3" totalcodeelements="3" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Fuzz">
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Fuzz.FuzzPropertyAttribute" coveredlines="6" coverablelines="6" totallines="38" coveredbranches="4" totalbranches="4" coveredcodeelements="2" fullcoveredcodeelements="2" totalcodeelements="2" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Fuzz.FuzzPropertyAttributeTests" coveredlines="8" coverablelines="8" totallines="32" coveredbranches="0" totalbranches="0" coveredcodeelements="2" fullcoveredcodeelements="2" totalcodeelements="2" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Fuzz.InMemoryLoggerProperties" coveredlines="74" coverablelines="74" totallines="195" coveredbranches="37" totalbranches="46" coveredcodeelements="9" fullcoveredcodeelements="9" totalcodeelements="9" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Integration">
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Integration.AsyncScopeTests/&lt;&gt;c" coveredlines="59" coverablelines="59" totallines="122" coveredbranches="6" totalbranches="6" coveredcodeelements="6" fullcoveredcodeelements="6" totalcodeelements="6" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Integration.ConcurrencyTests/&lt;&gt;c" coveredlines="79" coverablelines="79" totallines="145" coveredbranches="15" totalbranches="18" coveredcodeelements="4" fullcoveredcodeelements="4" totalcodeelements="4" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Integration.ConcurrentProducersTests" coveredlines="89" coverablelines="89" totallines="183" coveredbranches="12" totalbranches="12" coveredcodeelements="4" fullcoveredcodeelements="4" totalcodeelements="4" />
+  </assembly>
+  <assembly name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit">
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.Globalization.CultureInvarianceTests" coveredlines="61" coverablelines="61" totallines="125" coveredbranches="0" totalbranches="0" coveredcodeelements="7" fullcoveredcodeelements="7" totalcodeelements="7" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.Globalization.CultureScope" coveredlines="10" coverablelines="10" totallines="31" coveredbranches="0" totalbranches="0" coveredcodeelements="2" fullcoveredcodeelements="2" totalcodeelements="2" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.InMemoryLoggerBuilderExtensionsTests" coveredlines="22" coverablelines="22" totallines="52" coveredbranches="0" totalbranches="0" coveredcodeelements="3" fullcoveredcodeelements="3" totalcodeelements="3" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.InMemoryLoggerOfTTests" coveredlines="75" coverablelines="75" totallines="197" coveredbranches="1" totalbranches="2" coveredcodeelements="14" fullcoveredcodeelements="14" totalcodeelements="14" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.InMemoryLoggerProviderTests" coveredlines="43" coverablelines="43" totallines="115" coveredbranches="0" totalbranches="0" coveredcodeelements="8" fullcoveredcodeelements="8" totalcodeelements="8" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.InMemoryLoggerTests" coveredlines="164" coverablelines="164" totallines="431" coveredbranches="4" totalbranches="8" coveredcodeelements="31" fullcoveredcodeelements="31" totalcodeelements="31" />
+    <class name="Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.ZeroAllocationTests" coveredlines="61" coverablelines="61" totallines="157" coveredbranches="8" totalbranches="8" coveredcodeelements="7" fullcoveredcodeelements="7" totalcodeelements="7" />
+  </assembly>
+</coverage>

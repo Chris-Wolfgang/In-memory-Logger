@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.1.3/docfx_project/docs/getting-started.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.2.0/docfx_project/docs/getting-started.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -76,11 +76,11 @@
 <p>This guide will help you quickly get up and running with Wolfgang.Extensions.Logging.InMemoryLogger.</p>
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
-<li>The .NET 10.0 SDK is required to build the highest TFM.</li>
+<li>The .NET 11 SDK is required to build the highest TFM (<code>global.json</code> pins 11.0.100).</li>
 <li>Building the <code>net462</code> target additionally requires the .NET Framework 4.6.2 reference assemblies / targeting pack (typically installed via Visual Studio's &quot;.NET desktop development&quot; workload on Windows; the SDK alone does not include them, and <code>net462</code> builds are Windows-only).</li>
-<li>The <code>netstandard2.0</code>, <code>netstandard2.1</code>, and <code>net8.0</code> targets build with the .NET 10 SDK alone on any OS.</li>
+<li>The <code>netstandard2.0</code>, <code>netstandard2.1</code>, and <code>net8.0</code> targets build with the .NET 11 SDK alone on any OS.</li>
 </ul>
-<p>The library ships against <code>net462</code>, <code>netstandard2.0</code>, <code>netstandard2.1</code>, <code>net8.0</code>, and <code>net10.0</code>.</p>
+<p>The library ships against <code>net462</code>, <code>netstandard2.0</code>, <code>netstandard2.1</code>, <code>net8.0</code>, <code>net10.0</code>, and <code>net11.0</code>.</p>
 <h2 id="installation">Installation</h2>
 <h3 id="via-nuget-package-manager">Via NuGet Package Manager</h3>
 <pre><code class="lang-bash">dotnet add package Wolfgang.Extensions.Logging.InMemoryLogger
@@ -109,29 +109,34 @@ Assert.Equal(LogLevel.Information, logger.LogEntries[0].LogLevel);
     minLogLevel: LogLevel.Warning,
     capacity: 32);
 </code></pre>
-<p>To register with the standard <code>ILoggerFactory</code>:</p>
-<pre><code class="lang-csharp">using var loggerFactory = LoggerFactory.Create(b =&gt; b.AddInMemoryLogger());
+<p>To register with the standard <code>ILoggerFactory</code>, create an <code>InMemoryLoggerProvider</code> and pass it to <code>AddInMemoryLogger</code>; the provider then holds the entries of every logger the factory creates:</p>
+<pre><code class="lang-csharp">var provider = new InMemoryLoggerProvider();
+using var loggerFactory = LoggerFactory.Create(b =&gt; b.AddInMemoryLogger(provider));
+
 var logger = loggerFactory.CreateLogger&lt;MyService&gt;();
+logger.LogInformation(&quot;processing&quot;);
+
+Assert.Single(provider.LogEntries);
 </code></pre>
-<p>State passed to <code>BeginScope</code> is captured in the <code>Scopes</code> property:</p>
+<p><code>Scopes</code> is the live scope stack of the logger, outermost first. Assert on it while the scope is open; once the <code>using</code> block disposes the scope it is removed again:</p>
 <pre><code class="lang-csharp">using (logger.BeginScope(new { CorrelationId = &quot;abc-123&quot; }))
 {
-    logger.LogInformation(&quot;processing&quot;);
+    Assert.Single(logger.Scopes);
 }
 
-Assert.Single(logger.Scopes);
+Assert.Empty(logger.Scopes);
 </code></pre>
 <h2 id="next-steps">Next Steps</h2>
 <ul>
 <li>Explore the <a href="https://chris-wolfgang.github.io/In-memory-Logger/versions/latest/api/Wolfgang.Extensions.Logging.InMemoryLogger.html">API Reference</a> for detailed documentation</li>
 <li>Read the <a href="introduction.html">Introduction</a> to learn more about Wolfgang.Extensions.Logging.InMemoryLogger</li>
-<li>Check out example projects in the <a href="https://github.com/Chris-Wolfgang/In-memory-Logger">GitHub repository</a></li>
+<li>Browse the unit and integration tests in the <a href="https://github.com/Chris-Wolfgang/In-memory-Logger/tree/main/tests">GitHub repository</a> for more usage examples</li>
 </ul>
 <h2 id="common-issues">Common Issues</h2>
 <h3 id="logentries-is-empty-even-though-my-code-logged"><code>LogEntries</code> is empty even though my code logged</h3>
 <p>The <code>InMemoryLogger</code> constructor takes a <code>minLogLevel</code> (defaults to <code>LogLevel.Trace</code>). Anything below that threshold is filtered before reaching <code>LogEntries</code>. If you constructed the logger with <code>LogLevel.Warning</code> and the code under test only emits <code>Information</code>, no entries are captured. Lower the threshold or check <code>IsEnabled</code> first.</p>
 <h3 id="scopes-is-empty-after-beginscope"><code>Scopes</code> is empty after <code>BeginScope</code></h3>
-<p>The scope must be active <em>while</em> the log call runs — the <code>using</code> block has to wrap the <code>Log*</code> call, not just the <code>BeginScope</code> invocation. The library captures scope state when an entry is appended, not when the scope opens.</p>
+<p><code>Scopes</code> reflects the scopes that are open <em>right now</em> on the current async flow; it is not recorded into the log entries. Read it inside the <code>using</code> block. After the scope is disposed (or from a different async flow, which has its own scope stack) it no longer appears.</p>
 <h3 id="enumerating-logentries-from-another-thread">Enumerating <code>LogEntries</code> from another thread</h3>
 <p><code>LogEntries</code> is safe to read while a producer thread is still appending — the underlying buffer is thread-safe, and the property returns an <code>IReadOnlyList&lt;LogEntry&lt;object&gt;&gt;</code> snapshot prefix. You do not need to lock or copy before asserting.</p>
 <h2 id="additional-resources">Additional Resources</h2>
@@ -144,7 +149,7 @@ Assert.Single(logger.Scopes);
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.1.3/docfx_project/docs/getting-started.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.2.0/docfx_project/docs/getting-started.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

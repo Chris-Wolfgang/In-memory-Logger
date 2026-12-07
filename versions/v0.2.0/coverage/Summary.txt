@@ -1,0 +1,52 @@
+Summary
+  Generated on: 12/7/2026 - 11:38:36 PM
+  Coverage date: 12/7/2026 - 11:38:32 PM - 12/7/2026 - 11:38:34 PM
+  Parser: MultiReport (4x Cobertura)
+  Assemblies: 5
+  Classes: 22
+  Files: 19
+  Line coverage: 100%
+  Covered lines: 1044
+  Uncovered lines: 0
+  Coverable lines: 1044
+  Total lines: 2850
+  Branch coverage: 86.1% (174 of 202)
+  Covered branches: 174
+  Total branches: 202
+  Method coverage: 100% (152 of 152)
+  Full method coverage: 100% (152 of 152)
+  Covered methods: 152
+  Fully covered methods: 152
+  Total methods: 152
+
+Wolfgang.Extensions.Logging.InMemoryLogger                                                      100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger                                     100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger<T>                                  100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLoggerBuilderExtensions                    100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLoggerProvider                             100%
+
+Wolfgang.Extensions.Logging.InMemoryLogger.Tests.DocExamples                                    100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.DocExamples.DocExample                       100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.DocExamples.DocExampleCompiler               100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.DocExamples.DocExampleInfrastructureTests    100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.DocExamples.DocExampleRotTests               100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.DocExamples.DocExampleSource                 100%
+
+Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Fuzz                                           100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Fuzz.FuzzPropertyAttribute                   100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Fuzz.FuzzPropertyAttributeTests              100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Fuzz.InMemoryLoggerProperties                100%
+
+Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Integration                                    100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Integration.AsyncScopeTests                  100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Integration.ConcurrencyTests                 100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Integration.ConcurrentProducersTests         100%
+
+Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit                                           100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.Globalization.CultureInvarianceTests    100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.Globalization.CultureScope              100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.InMemoryLoggerBuilderExtensionsTests    100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.InMemoryLoggerOfTTests                  100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.InMemoryLoggerProviderTests             100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.InMemoryLoggerTests                     100%
+  Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit.ZeroAllocationTests                     100%

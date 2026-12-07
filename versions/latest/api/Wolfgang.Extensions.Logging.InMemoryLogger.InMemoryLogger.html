@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/In-memory-Logger/new/v0.1.3/apiSpec/new?filename=Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/In-memory-Logger/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -75,11 +75,11 @@
 
 
   <h1 id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger" data-uid="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger" class="text-break">
-Class InMemoryLogger  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.1.3/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L13"><i class="bi bi-code-slash"></i></a>
+Class InMemoryLogger  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.2.0/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L13"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Namespace</dt><dd><a class="xref" href="Wolfgang.html">Wolfgang</a>.<a class="xref" href="Wolfgang.Extensions.html">Extensions</a>.<a class="xref" href="Wolfgang.Extensions.Logging.html">Logging</a>.<a class="xref" href="Wolfgang.Extensions.Logging.InMemoryLogger.html">InMemoryLogger</a></dd></dl>
+    <dl><dt>Namespace</dt><dd><span class="xref">Wolfgang</span>.<span class="xref">Extensions</span>.<span class="xref">Logging</span>.<a class="xref" href="Wolfgang.Extensions.Logging.InMemoryLogger.html">InMemoryLogger</a></dd></dl>
   <dl><dt>Assembly</dt><dd>Wolfgang.Extensions.Logging.InMemoryLogger.dll</dd></dl>
   </div>
 
@@ -150,7 +150,7 @@ public class InMemoryLogger : ILogger</code></pre>
 
   <h3 id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger__ctor_System_String_Microsoft_Extensions_Logging_LogLevel_System_Int32_" data-uid="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger.#ctor(System.String,Microsoft.Extensions.Logging.LogLevel,System.Int32)">
   InMemoryLogger(string, LogLevel, int)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.1.3/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L35"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.2.0/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L48"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger.html">InMemoryLogger</a> class.</p>
@@ -180,6 +180,17 @@ public class InMemoryLogger : ILogger</code></pre>
 
 
 
+  <h4 class="section" id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger__ctor_System_String_Microsoft_Extensions_Logging_LogLevel_System_Int32__examples">Examples</h4>
+  <pre><code class="lang-csharp">using Microsoft.Extensions.Logging;
+using Wolfgang.Extensions.Logging.InMemoryLogger;
+
+var logger = new InMemoryLogger("MyApp.Orders", LogLevel.Information, capacity: 32);
+logger.LogInformation("Order {Id} placed", 42);
+logger.LogDebug("below the minimum level, not captured");
+
+var captured = logger.LogEntries.Count; // 1
+var level = logger.LogEntries[0].LogLevel; // LogLevel.Information</code></pre>
+
 
 
   <h4 class="section">Exceptions</h4>
@@ -188,7 +199,7 @@ public class InMemoryLogger : ILogger</code></pre>
     <dd><p>Thrown when <code class="paramref">category</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
 </dd>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
-    <dd><p>Thrown when capacity is less than 1.</p>
+    <dd><p>Thrown when <code class="paramref">capacity</code> is less than 1.</p>
 </dd>
   </dl>
 
@@ -202,7 +213,7 @@ public class InMemoryLogger : ILogger</code></pre>
 
   <h3 id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_Capacity" data-uid="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger.Capacity">
   Capacity
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.1.3/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L167"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.2.0/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L187"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The capacity of the internal log entries collection.</p>
@@ -226,6 +237,11 @@ public class InMemoryLogger : ILogger</code></pre>
 
 
 
+  <h4 class="section" id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_Capacity_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>This is the <em>current</em> capacity of the internal list, not the constructor argument
+echoed back: it starts at the <code>capacity</code> passed to the constructor and grows as
+entries are added beyond it.</p>
+</div>
 
 
 
@@ -234,7 +250,7 @@ public class InMemoryLogger : ILogger</code></pre>
 
   <h3 id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_Category" data-uid="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger.Category">
   Category
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.1.3/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L153"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.2.0/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L168"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the category name for this logger.</p>
@@ -266,7 +282,7 @@ public class InMemoryLogger : ILogger</code></pre>
 
   <h3 id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_LogEntries" data-uid="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger.LogEntries">
   LogEntries
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.1.3/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L137"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.2.0/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L152"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns a readonly list of log entries that have been logged.</p>
@@ -298,7 +314,7 @@ public class InMemoryLogger : ILogger</code></pre>
 
   <h3 id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_MinimumLogLevel" data-uid="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger.MinimumLogLevel">
   MinimumLogLevel
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.1.3/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L160"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.2.0/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L175"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the minimum <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.loglevel">LogLevel</a> for this instance.</p>
@@ -330,7 +346,7 @@ public class InMemoryLogger : ILogger</code></pre>
 
   <h3 id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_Scopes" data-uid="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger.Scopes">
   Scopes
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.1.3/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L183"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.2.0/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L224"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the currently active scopes as an array, from outermost to innermost.</p>
@@ -353,7 +369,26 @@ public class InMemoryLogger : ILogger</code></pre>
 
 
 
+  <h4 class="section" id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_Scopes_examples">Examples</h4>
+  <pre><code class="lang-csharp">using Microsoft.Extensions.Logging;
+using Wolfgang.Extensions.Logging.InMemoryLogger;
 
+var logger = new InMemoryLogger("MyApp");
+using (logger.BeginScope("request-17"))
+using (logger.BeginScope(new { UserId = 5 }))
+{
+    var depth = logger.Scopes.Length; // 2
+    var outermost = logger.Scopes[0]; // "request-17"
+}
+
+var afterwards = logger.Scopes.Length; // 0</code></pre>
+
+
+  <h4 class="section" id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_Scopes_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>This is the live scope stack of the current async flow: a scope appears while its
+<a class="xref" href="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger.html#Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_BeginScope__1___0_">BeginScope&lt;TState&gt;(TState)</a> handle is undisposed and disappears when it is
+disposed. It is not recorded into <a class="xref" href="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger.html#Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_LogEntries">LogEntries</a>.</p>
+</div>
 
 
 
@@ -366,7 +401,7 @@ public class InMemoryLogger : ILogger</code></pre>
 
   <h3 id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_BeginScope__1___0_" data-uid="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger.BeginScope``1(``0)">
   BeginScope&lt;TState&gt;(TState)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.1.3/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L123"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.2.0/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L138"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Begins a logical operation scope.</p>
@@ -403,6 +438,12 @@ public class InMemoryLogger : ILogger</code></pre>
 
 
 
+  <h4 class="section" id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_BeginScope__1___0__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Scopes may be disposed in any order. A disposed scope stops appearing in <a class="xref" href="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger.html#Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_Scopes">Scopes</a>
+at once; when an inner scope is disposed after its outer scope, both leave the stack, so
+later scopes are not nested under a scope that was already disposed. Disposing a handle
+more than once has no further effect.</p>
+</div>
 
 
 
@@ -411,7 +452,7 @@ public class InMemoryLogger : ILogger</code></pre>
 
   <h3 id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_IsEnabled_Microsoft_Extensions_Logging_LogLevel_" data-uid="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger.IsEnabled(Microsoft.Extensions.Logging.LogLevel)">
   IsEnabled(LogLevel)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.1.3/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L105"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.2.0/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L114"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets a value indicating if the specified log level is enabled.</p>
@@ -450,7 +491,7 @@ public class InMemoryLogger : ILogger</code></pre>
 
   <h3 id="Wolfgang_Extensions_Logging_InMemoryLogger_InMemoryLogger_Log__1_Microsoft_Extensions_Logging_LogLevel_Microsoft_Extensions_Logging_EventId___0_System_Exception_System_Func___0_System_Exception_System_String__" data-uid="Wolfgang.Extensions.Logging.InMemoryLogger.InMemoryLogger.Log``1(Microsoft.Extensions.Logging.LogLevel,Microsoft.Extensions.Logging.EventId,``0,System.Exception,System.Func{``0,System.Exception,System.String})">
   Log&lt;TState&gt;(LogLevel, EventId, TState, Exception?, Func&lt;TState, Exception?, string&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.1.3/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L68"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.2.0/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L77"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Logs the specified data.</p>
@@ -501,7 +542,7 @@ public class InMemoryLogger : ILogger</code></pre>
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.1.3/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L13" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Chris-Wolfgang/In-memory-Logger/blob/v0.2.0/src/Wolfgang.Extensions.Logging.InMemoryLogger/InMemoryLogger.cs/#L13" class="edit-link">Edit this page</a>
         </div>
 
 
