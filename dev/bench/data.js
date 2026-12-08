@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796665262944,
+  "lastUpdate": 1796736954000,
   "repoUrl": "https://github.com/Chris-Wolfgang/In-memory-Logger",
   "entries": {
     "BenchmarkDotNet": [
@@ -1228,6 +1228,60 @@ window.BENCHMARK_DATA = {
             "value": 1811.1613496144612,
             "unit": "ns",
             "range": "± 10.684942218608061"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1182e75656a99d91806b1b209ee7383eaed49a2d",
+          "message": "chore(pack): advance PackageValidation baseline to 0.2.0 (#468)\n\n* chore(pack): advance PackageValidation baseline to 0.2.0\n\nThe release is on nuget.org, so the next release validates its API surface\nagainst what actually shipped.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* ci: re-run checks after perf-impact-acknowledged label\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T08:33:59-05:00",
+          "tree_id": "f87e98191d16263927f94fd9ea4119594d1b3fa5",
+          "url": "https://github.com/Chris-Wolfgang/In-memory-Logger/commit/1182e75656a99d91806b1b209ee7383eaed49a2d"
+        },
+        "date": 1796736951675,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.Logging.InMemoryLogger.Benchmarks.InMemoryLoggerAppendBenchmarks.LogInformation",
+            "value": 52.86003473333333,
+            "unit": "ns",
+            "range": "± 2.2616346796977567"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.InMemoryLogger.Benchmarks.InMemoryLoggerBenchmarks.LogBelowMinimum",
+            "value": 1.5801307012637456,
+            "unit": "ns",
+            "range": "± 0.009962294514528054"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.InMemoryLogger.Benchmarks.InMemoryLoggerBenchmarks.IsEnabled",
+            "value": 0.27937530477841693,
+            "unit": "ns",
+            "range": "± 0.0031950802147339952"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.InMemoryLogger.Benchmarks.InMemoryLoggerBenchmarks.BeginScopeRoundtrip",
+            "value": 39.76096296310425,
+            "unit": "ns",
+            "range": "± 1.3190159552167615"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.InMemoryLogger.Benchmarks.InMemoryLoggerBenchmarks.LogEntriesSnapshot",
+            "value": 2074.701047261556,
+            "unit": "ns",
+            "range": "± 58.34624602170689"
           }
         ]
       }
