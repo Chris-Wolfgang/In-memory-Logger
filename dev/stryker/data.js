@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797141990018,
+  "lastUpdate": 1797746739165,
   "repoUrl": "https://github.com/Chris-Wolfgang/In-memory-Logger",
   "entries": {
     "Mutation score": [
@@ -291,6 +291,33 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/Chris-Wolfgang/In-memory-Logger/commit/47ca9cece06fd8c98ec2f8e05d05c2601f2683d6"
         },
         "date": 1797141985397,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.Logging.InMemoryLogger.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "a6d972fff95a0c4bb68fb7ce37cb8b8957e3f442",
+          "message": "docs(review): add the review flow map (#471)\n\nAreas, invariants and end-to-end flows that the thorough code review uses for this repo.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T03:51:47Z",
+          "url": "https://github.com/Chris-Wolfgang/In-memory-Logger/commit/a6d972fff95a0c4bb68fb7ce37cb8b8957e3f442"
+        },
+        "date": 1797746733252,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
